@@ -1,0 +1,19 @@
+{% import "test.html" as test_template %}
+{% macro input(suite) -%}
+    <details class="suite">
+        <summary class="foldable {{ suite.outcome|lower }}">
+            <span class="name">{{ suite.name }}</span>
+            <span class="outcome">{{ suite.outcome }}</span>
+        </summary>
+
+        <div class="suite-content">
+            {% for subsuite in suite.suites.values() %}
+                {{ input(subsuite) }}
+            {% endfor %}
+
+            {% for test in suite.tests %}
+                {{ test_template.input(test) }}
+            {% endfor %}
+        </div>
+    </details>
+{%- endmacro %}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["uv_build==0.13.10"]
+build-backend = "uv_build"
+
+[project]
+name = "pytest-log-html"
+version = "0.1.0"
+description = "An HTML report generator for pytest."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "ansi2html",
+    "Jinja2",
+    "pytest"
+]
+keywords = ["pytest", "html", "report"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.entry-points.pytest11]
+log_html = "pytest_log_html.plugin"
+
+[dependency-groups]
+ci = [
+    "pytest",
+    "djlint",
+]
+
+[tool.uv]
+default-groups = ["ci"]
+
+[project.urls]
+Repository = "https://github.com/myjniak/pytest-log-html"

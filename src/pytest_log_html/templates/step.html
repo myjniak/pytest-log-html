@@ -1,0 +1,17 @@
+{% macro log_step(step) -%}
+    <details class="step">
+        <summary class="foldable {{ step.outcome|lower }}">
+            <span class="name">{{ step.name }}</span>
+        </summary>
+
+        <div class="step-content">
+            {% for child in step.records %}
+                {% if child is string %}
+                    <pre class="log-entry">{{ child }}</pre>
+                {% else %}
+                    {{ log_step(child) }}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </details>
+{%- endmacro %}
