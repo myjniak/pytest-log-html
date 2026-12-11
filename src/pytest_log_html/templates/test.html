@@ -4,6 +4,7 @@
         <summary class="foldable {{ test.outcome|lower }}">
             <span class="icon">🧪</span>
             <span class="name">{{ test.name }}</span>
+            <span class="duration">{{ test.duration|format_duration }}</span>
             <span class="outcome">{{ test.outcome|capitalize }}</span>
         </summary>
         <div class="test-content">

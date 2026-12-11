@@ -4,6 +4,7 @@
         <summary class="foldable {{ suite.outcome|lower }}">
             <span class="icon">📦</span>
             <span class="name">{{ suite.name }}</span>
+            <span class="duration">{{ suite.duration|format_duration }}</span>
             <span class="outcome">{{ suite.outcome|capitalize }}</span>
         </summary>
         <div class="suite-content">

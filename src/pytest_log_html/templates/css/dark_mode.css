@@ -30,6 +30,12 @@ summary {
     overflow-wrap: anywhere;
 }
 
+.duration {
+    margin-right: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
 .outcome {
     font-size: 0.8rem;
     font-weight: 600;

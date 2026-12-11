@@ -52,20 +52,21 @@ class _LogsTree:
         return _search(self.root)
 
     def add_log(self, log_record: FormattedLogRecord) -> bool:
-        if log_record.phase.step is None or log_record.phase.step.id is None:
+        step = log_record.phase.step
+        if step is None or step.id is None:
             self.root.records.append(log_record.log)
             return True
-        node = self._find_node(log_record.phase.step.id)
+        node = self._find_node(step.id)
         if node:
             node.records.append(log_record.log)
             return True
-        if log_record.phase.step.parent_id is None:
-            new_node = LogsNode(id=log_record.phase.step.id, name=log_record.phase.step.name, records=[log_record.log])
+        if step.parent_id is None:
+            new_node = LogsNode(id=step.id, name=step.name, records=[log_record.log])
             self.root.records.append(new_node)
             return True
-        parent_node = self._find_node(log_record.phase.step.parent_id)
+        parent_node = self._find_node(step.parent_id)
         if parent_node:
-            new_node = LogsNode(id=log_record.phase.step.id, name=log_record.phase.step.name, records=[log_record.log])
+            new_node = LogsNode(id=step.id, name=step.name, records=[log_record.log])
             parent_node.records.append(new_node)
             return True
         return False

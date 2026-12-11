@@ -4,6 +4,7 @@
         <summary class="foldable {{ execution.outcome|lower }}">
             <span class="icon">⚙️</span>
             <span class="name">{{ name }}</span>
+            <span class="duration">{{ execution.timing.duration|format_duration }}</span>
             <span class="outcome">{{ execution.outcome|capitalize }}</span>
         </summary>
         <div class="when-content">
