@@ -19,3 +19,9 @@ class TestSuite:
         if Outcome.FAILED in outcomes:
             return Outcome.FAILED
         return Outcome.PASSED
+
+    @property
+    def duration(self) -> float:
+        suites_duration = sum([suite.duration for suite in self.suites.values()])
+        tests_duration = sum([test.duration for test in self.tests])
+        return suites_duration + tests_duration
