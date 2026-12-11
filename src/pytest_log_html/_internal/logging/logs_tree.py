@@ -25,16 +25,16 @@ def _build_log_tree(logs: list[FormattedLogRecord]) -> LogsNode:
 
 
 def _group_logs_by_phase(logs: list[FormattedLogRecord]) -> dict[str, list[FormattedLogRecord]]:
-    logs_grouped = {}
+    logs_grouped: dict[str, list[FormattedLogRecord]] = {}
     for log in logs:
         logs_grouped.setdefault(log.phase.id, []).append(log)
     return logs_grouped
 
 
 class _LogsTree:
-    def __init__(self):
+    def __init__(self) -> None:
         self.root = LogsNode(id=-1, name="Logs")
-        self.orphans = []
+        self.orphans: list[FormattedLogRecord] = []
 
     def _find_node(self, id_: int) -> LogsNode | None:
         """Recursively search for a node with the given ID."""
@@ -70,7 +70,7 @@ class _LogsTree:
             return True
         return False
 
-    def build_tree(self):
+    def build_tree(self) -> None:
         while self.orphans:
             unorganized_logs = []
             for log_record in self.orphans:

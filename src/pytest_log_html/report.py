@@ -1,13 +1,14 @@
 import copy
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Coroutine, Iterator
 from contextlib import contextmanager
 from functools import wraps
-from typing import Any, TypeVar
+from typing import Any, ParamSpec, TypeVar
 
 from pytest_log_html.context import CurrentTestPhase, Step, current_test_phase
 from pytest_log_html.exceptions import ContextNotFoundError
 
-F = TypeVar("F", bound=Callable[..., Any])
+P = ParamSpec("P")
+R = TypeVar("R")
 
 
 def _id_generator() -> Iterator[int]:
@@ -22,7 +23,7 @@ STEP_ID = _id_generator()
 
 
 @contextmanager
-def _capture(function: F) -> Iterator[None]:
+def _capture(function: Callable[..., Any]) -> Iterator[None]:
     previous_test_phase = current_test_phase.get()
     test_phase = copy.copy(previous_test_phase)
     if not isinstance(test_phase, CurrentTestPhase):
@@ -39,22 +40,24 @@ def _capture(function: F) -> Iterator[None]:
     current_test_phase.set(previous_test_phase)
 
 
-def async_step(function: F) -> F:
+def async_step(
+    function: Callable[P, Coroutine[Any, Any, R]],
+) -> Callable[P, Coroutine[Any, Any, R]]:
     """Capture an async function's output in a dedicated section of the HTML report."""
 
     @wraps(function)
-    async def wrapper(*args: Any, **kwargs: Any) -> Any:
+    async def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         with _capture(function):
             return await function(*args, **kwargs)
 
     return wrapper
 
 
-def step(function: F) -> F:
+def step(function: Callable[P, R]) -> Callable[P, R]:
     """Capture a function's output in a dedicated section of the HTML report."""
 
     @wraps(function)
-    def wrapper(*args: Any, **kwargs: Any) -> Any:
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         with _capture(function):
             return function(*args, **kwargs)
 

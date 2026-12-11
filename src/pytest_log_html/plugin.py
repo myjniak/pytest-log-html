@@ -1,10 +1,12 @@
+from collections.abc import Iterator
+
 import pytest
 
 from ._internal.report import ReportPlugin
 from .context import CurrentTestPhase, current_test_phase
 
 
-def pytest_addoption(parser: pytest.Parser):
+def pytest_addoption(parser: pytest.Parser) -> None:
     group = parser.getgroup("pytest-log-html")
     group.addoption(
         "--html",
@@ -16,7 +18,7 @@ def pytest_addoption(parser: pytest.Parser):
     )
 
 
-def pytest_sessionstart(session: pytest.Session):
+def pytest_sessionstart(session: pytest.Session) -> None:
     config = session.config
     html_path = config.getoption("html_path")
     if html_path:
@@ -24,14 +26,14 @@ def pytest_sessionstart(session: pytest.Session):
         config.pluginmanager.register(html)
 
 
-def pytest_unconfigure(config: pytest.Config):
+def pytest_unconfigure(config: pytest.Config) -> None:
     html_path = config.pluginmanager.getplugin("html_path")
     if html_path:
         config.pluginmanager.unregister(html_path)
 
 
 @pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_setup(item: pytest.Item):
+def pytest_runtest_setup(item: pytest.Item) -> Iterator[None]:
     """Register info about the current test case in the context variable."""
     token = current_test_phase.set(CurrentTestPhase(nodeid=item.nodeid, when="setup"))
     try:
@@ -41,7 +43,7 @@ def pytest_runtest_setup(item: pytest.Item):
 
 
 @pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_call(item: pytest.Item):
+def pytest_runtest_call(item: pytest.Item) -> Iterator[None]:
     """Register info about the current test case in the context variable."""
     token = current_test_phase.set(CurrentTestPhase(nodeid=item.nodeid, when="call"))
     try:
@@ -51,7 +53,7 @@ def pytest_runtest_call(item: pytest.Item):
 
 
 @pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_teardown(item: pytest.Item, nextitem: pytest.Item | None):
+def pytest_runtest_teardown(item: pytest.Item, nextitem: pytest.Item | None) -> Iterator[None]:
     """Register info about the current test case in the context variable."""
     token = current_test_phase.set(CurrentTestPhase(nodeid=item.nodeid, when="teardown"))
     try:

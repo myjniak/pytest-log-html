@@ -26,7 +26,7 @@ def create_call_result(report: pytest.TestReport, logs_tree: LogsNode | None = N
     )
     return CallResult(
         fspath=Path(report.fspath),
-        name=report.head_line,
+        name=report.head_line or "",
         when=report.when,
         outcome=outcome,
         logs=logs,
