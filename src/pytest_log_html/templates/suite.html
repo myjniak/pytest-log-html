@@ -6,12 +6,10 @@
             <span class="name">{{ suite.name }}</span>
             <span class="outcome">{{ suite.outcome|capitalize }}</span>
         </summary>
-
         <div class="suite-content">
             {% for subsuite in suite.suites.values() %}
                 {{ input(subsuite) }}
             {% endfor %}
-
             {% for test in suite.tests %}
                 {{ test_template.input(test) }}
             {% endfor %}

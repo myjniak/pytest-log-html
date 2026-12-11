@@ -6,16 +6,13 @@
             <span class="name">{{ test.name }}</span>
             <span class="outcome">{{ test.outcome|capitalize }}</span>
         </summary>
-
         <div class="test-content">
             {% if test.setup is not none %}
                 {{ when_template.execution_section("Setup", test.setup) }}
             {% endif %}
-
             {% if test.call is not none %}
                 {{ when_template.execution_section("Test", test.call) }}
             {% endif %}
-
             {% if test.teardown is not none %}
                 {{ when_template.execution_section("Teardown", test.teardown) }}
             {% endif %}

@@ -3,13 +3,13 @@ from pathlib import Path
 import pytest
 
 from pytest_log_html._internal.logging.logs_tree import LogsNode
-from pytest_log_html._internal.results._test_case.outcome import get_outcome
 
 from ._model import (
     CallResult,
     CallResultLogs,
     CallResultTiming,
 )
+from .outcome import get_outcome
 
 
 def create_call_result(report: pytest.TestReport, logs_tree: LogsNode | None = None) -> CallResult:

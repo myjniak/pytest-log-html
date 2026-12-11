@@ -31,8 +31,9 @@ log_html = "pytest_log_html.plugin"
 
 [dependency-groups]
 ci = [
-    "pytest",
     "djlint",
+    "mypy",
+    "ruff",
 ]
 
 [tool.uv]
