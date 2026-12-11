@@ -2,8 +2,9 @@
 {% macro input(suite) -%}
     <details class="suite">
         <summary class="foldable {{ suite.outcome|lower }}">
+            <span class="icon">📦</span>
             <span class="name">{{ suite.name }}</span>
-            <span class="outcome">{{ suite.outcome }}</span>
+            <span class="outcome">{{ suite.outcome|capitalize }}</span>
         </summary>
 
         <div class="suite-content">

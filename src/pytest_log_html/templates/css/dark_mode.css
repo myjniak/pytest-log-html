@@ -20,6 +20,10 @@ summary {
     border-radius: 4px;
 }
 
+.icon {
+    margin-right: 0.5rem;
+}
+
 .name {
     flex: 1;
     min-width: 0;
@@ -66,7 +70,7 @@ summary {
 .step-content {
     margin-top: 1rem;
     margin-bottom: 1rem;
-    margin-left: 2rem;
+    margin-left: 2vw;
 }
 
 .log-entry,

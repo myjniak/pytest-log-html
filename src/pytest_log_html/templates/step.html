@@ -1,7 +1,8 @@
 {% macro log_step(step) -%}
     <details class="step">
         <summary class="foldable {{ step.outcome|lower }}">
-            <span class="name">{{ step.name }}</span>
+            <span class="icon">🔹</span>
+            <span class="name">{{ step.name|capitalize }}</span>
         </summary>
 
         <div class="step-content">

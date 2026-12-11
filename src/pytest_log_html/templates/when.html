@@ -1,0 +1,27 @@
+{% import "step.html" as step_template %}
+{% macro execution_section(name, execution) -%}
+    <details class="when" open>
+        <summary class="foldable {{ execution.outcome|lower }}">
+            <span class="icon">⚙️</span>
+            <span class="name">{{ name }}</span>
+            <span class="outcome">{{ execution.outcome|capitalize }}</span>
+        </summary>
+
+        <div class="when-content">
+            {% if execution.logs %}
+                {% if execution.logs.stdout %}
+                    <pre class="raw-stdout">{{ execution.logs.stdout }}</pre>
+                {% endif %}
+                {% if execution.logs.stderr %}
+                    <pre class="raw-stderr">{{ execution.logs.stderr }}</pre>
+                {% endif %}
+                {% if execution.logs.tree %}
+                    {{ step_template.log_step(execution.logs.tree) }}
+                {% endif %}
+                {% if execution.logs.longrepr %}
+                    <pre class="raw-longrepr">{{ execution.logs.longrepr }}</pre>
+                {% endif %}
+            {% endif %}
+        </div>
+    </details>
+{%- endmacro %}

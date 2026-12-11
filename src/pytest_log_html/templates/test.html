@@ -1,48 +1,23 @@
-{% import "step.html" as step_template %}
+{% import "when.html" as when_template %}
 {% macro input(test) -%}
     <details class="test">
         <summary class="foldable {{ test.outcome|lower }}">
+            <span class="icon">🧪</span>
             <span class="name">{{ test.name }}</span>
-            <span class="outcome">{{ test.outcome }}</span>
+            <span class="outcome">{{ test.outcome|capitalize }}</span>
         </summary>
 
         <div class="test-content">
             {% if test.setup is not none %}
-                {{ execution_section("Setup", test.setup) }}
+                {{ when_template.execution_section("Setup", test.setup) }}
             {% endif %}
 
             {% if test.call is not none %}
-                {{ execution_section("Test", test.call) }}
+                {{ when_template.execution_section("Test", test.call) }}
             {% endif %}
 
             {% if test.teardown is not none %}
-                {{ execution_section("Teardown", test.teardown) }}
-            {% endif %}
-        </div>
-    </details>
-{%- endmacro %}
-
-{% macro execution_section(name, execution) -%}
-    <details class="when" open>
-        <summary class="foldable {{ execution.outcome|lower }}">
-            <span class="name">{{ name }}</span>
-            <span class="outcome">{{ execution.outcome }}</span>
-        </summary>
-
-        <div class="when-content">
-            {% if execution.logs %}
-                {% if execution.logs.stdout %}
-                    <pre class="raw-stdout">{{ execution.logs.stdout }}</pre>
-                {% endif %}
-                {% if execution.logs.stderr %}
-                    <pre class="raw-stderr">{{ execution.logs.stderr }}</pre>
-                {% endif %}
-                {% if execution.logs.tree %}
-                    {{ step_template.log_step(execution.logs.tree) }}
-                {% endif %}
-                {% if execution.logs.longrepr %}
-                    <pre class="raw-longrepr">{{ execution.logs.longrepr }}</pre>
-                {% endif %}
+                {{ when_template.execution_section("Teardown", test.teardown) }}
             {% endif %}
         </div>
     </details>
