@@ -1,6 +1,6 @@
 import pytest
 
-from pytest_log_html.report import generate_html_report
+from pytest_log_html._internal.report import generate_html_report
 
 
 def test_report_capture_is_limited_to_each_phase(tmp_path):

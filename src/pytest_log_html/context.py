@@ -1,6 +1,27 @@
 from contextvars import ContextVar
+from dataclasses import dataclass
+from typing import Literal
 
-from pytest_log_html.results.step.model import CurrentTestPhase
+When = Literal["setup", "call", "teardown"]
+
+
+@dataclass
+class Step:
+    id: int
+    name: str
+    parent_id: int | None = None
+
+
+@dataclass
+class CurrentTestPhase:
+    nodeid: str
+    when: When
+    step: Step | None = None
+
+    @property
+    def id(self) -> str:
+        return f"{self.nodeid}::{self.when}"
+
 
 current_test_phase: ContextVar[CurrentTestPhase | None] = ContextVar(
     "pytest_log_html_current_test_phase",

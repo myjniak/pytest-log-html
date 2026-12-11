@@ -1,6 +1,10 @@
 from dataclasses import dataclass, field
 
-from .test_case.model import TestCase
+import pytest
+
+from pytest_log_html._internal.logging.logs_tree import LogsNode
+
+from ._test_case import TestCase, create_call_result
 from .test_suite import TestSuite
 
 
@@ -23,3 +27,19 @@ def build_test_results(results: list[TestCase]) -> TestResults:
             test_suite = test_suite.suites.setdefault(subsuite, TestSuite(name=subsuite))
         test_suite.tests.append(result)
     return test_results
+
+
+def pytest_reports_to_test_results(reports: list[pytest.TestReport], logs: dict[str, LogsNode]) -> list[TestCase]:
+    results: dict[str, TestCase] = {}
+    for report in reports:
+        logs_node = logs.get(f"{report.nodeid}::{report.when}")
+        result = results.setdefault(report.nodeid, TestCase())
+        call_result = create_call_result(report, logs_node)
+        match call_result.when:
+            case "setup":
+                result.setup = call_result
+            case "call":
+                result.call = call_result
+            case "teardown":
+                result.teardown = call_result
+    return list(results.values())

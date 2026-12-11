@@ -1,21 +1,9 @@
-from __future__ import annotations
-
-from dataclasses import dataclass, field
-from logging import LogRecord
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
-from pytest_log_html.results.test_case.outcome import Outcome
 
-
-When = Literal["setup", "call", "teardown"]
-
-
-
-@dataclass
-class LogsNode:
-    id: int
-    name: str
-    records: list[str | LogsNode] = field(default_factory=list)
+from pytest_log_html._internal.logging.logs_tree import LogsNode
+from pytest_log_html._internal.results._test_case.outcome import Outcome
+from pytest_log_html.context import When
 
 
 @dataclass

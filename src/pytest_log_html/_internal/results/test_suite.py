@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
-from pytest_log_html.results.test_case.outcome import Outcome
-from .test_case.model import TestCase
+from ._test_case import TestCase
+from ._test_case.outcome import Outcome
 
 
 @dataclass

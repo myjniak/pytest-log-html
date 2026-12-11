@@ -1,8 +1,7 @@
 import pytest
 
-from pytest_log_html.report import ReportPlugin
-from .context import current_test_phase, CurrentTestPhase
-from .results.step.model import Step
+from ._internal.report import ReportPlugin
+from .context import CurrentTestPhase, current_test_phase
 
 
 def pytest_addoption(parser: pytest.Parser):
@@ -40,6 +39,7 @@ def pytest_runtest_setup(item: pytest.Item):
     finally:
         current_test_phase.reset(token)
 
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_call(item: pytest.Item):
     """Register info about the current test case in the context variable."""
@@ -48,6 +48,7 @@ def pytest_runtest_call(item: pytest.Item):
         yield
     finally:
         current_test_phase.reset(token)
+
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_teardown(item: pytest.Item, nextitem: pytest.Item | None):

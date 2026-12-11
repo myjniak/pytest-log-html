@@ -2,8 +2,14 @@ from pathlib import Path
 
 import pytest
 
-from pytest_log_html.results.test_case.model import CallResult, CallResultLogs, CallResultTiming, TestCase, LogsNode
-from pytest_log_html.results.test_case.outcome import get_outcome
+from pytest_log_html._internal.logging.logs_tree import LogsNode
+from pytest_log_html._internal.results._test_case.outcome import get_outcome
+
+from ._model import (
+    CallResult,
+    CallResultLogs,
+    CallResultTiming,
+)
 
 
 def create_call_result(report: pytest.TestReport, logs_tree: LogsNode | None = None) -> CallResult:
@@ -16,7 +22,7 @@ def create_call_result(report: pytest.TestReport, logs_tree: LogsNode | None = N
         stdout=stdout,
         stderr=stderr,
         longrepr=str(report.longrepr) if report.longrepr is not None else None,
-        tree=logs_tree
+        tree=logs_tree,
     )
     return CallResult(
         fspath=Path(report.fspath),
@@ -26,19 +32,3 @@ def create_call_result(report: pytest.TestReport, logs_tree: LogsNode | None = N
         logs=logs,
         timing=CallResultTiming(duration=report.duration, start=report.start, end=report.stop),
     )
-
-
-def pytest_reports_to_test_results(reports: list[pytest.TestReport], logs: dict[str, LogsNode]) -> list[TestCase]:
-    results: dict[str, TestCase] = {}
-    for report in reports:
-        logs_node = logs.get(f"{report.nodeid}::{report.when}")
-        result = results.setdefault(report.nodeid, TestCase())
-        call_result = create_call_result(report, logs_node)
-        match call_result.when:
-            case "setup":
-                result.setup = call_result
-            case "call":
-                result.call = call_result
-            case "teardown":
-                result.teardown = call_result
-    return list(results.values())

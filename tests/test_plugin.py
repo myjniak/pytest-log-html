@@ -1,37 +1,33 @@
 import logging
 from pytest import fixture
 
-from pytest_log_html.results.step.main import report_step
+from pytest_log_html import report
 
 
 logger = logging.getLogger(__name__)
 
 @fixture
 def setup_teardown():
-    print("dupa")
+    print("A to jest setup")
     yield
-    print("terdałn")
-    raise ValueError("duopa")
+    print("A to jest teardown")
+    raise ValueError("wywalam się na ryj!!!")
 
 
-@report_step
-def do_something():
-    print("doing something")
-    logger.info("logging something")
-    do_something_nested()
-    logger.info("After nested something")
+@report.step
+def main_step():
+    logger.info("Log INFO ze stepa")
+    nested_step()
+    logger.info("Log na koniec głównego stepa")
 
 
-@report_step
-def do_something_nested():
-    print("doing something nested")
-    logger.info("logging something nested")
+@report.step
+def nested_step():
+    logger.info("Log INFO z zagnieżdżonego stepa")
 
 
-def test_import(setup_teardown):
-    print("oesu")
-    logger.info("Before doing something")
-    do_something()
-    logger.info("After doing something")
-    from pytest_log_html.plugin import pytest_addoption
-    print(pytest_addoption)
+def test_logowanko(setup_teardown):
+    print("cośtam do konsoli")
+    logger.info("Log INFO z testu")
+    main_step()
+    logger.info("Na koniec testu")

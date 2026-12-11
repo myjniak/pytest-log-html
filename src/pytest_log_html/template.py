@@ -2,7 +2,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from pytest_log_html.results import TestResults
+from ._internal.results import TestResults
 
 
 def fill_html_template(results: TestResults, path: Path) -> None:

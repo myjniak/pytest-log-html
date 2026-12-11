@@ -1,13 +1,12 @@
 import logging
 
-from pytest_log_html.logging.record import PytestLogHtmlLogRecord
-from pytest_log_html.context import current_test_phase
+from pytest_log_html.context import CurrentTestPhase, current_test_phase
 from pytest_log_html.exceptions import ContextNotFoundError
-from pytest_log_html.results.step.model import CurrentTestPhase
+
+from .record import PytestLogHtmlLogRecord
 
 
 class StepCaptureFilter(logging.Filter):
-
     def __init__(self):
         super().__init__()
         self.logs: list[PytestLogHtmlLogRecord] = []
