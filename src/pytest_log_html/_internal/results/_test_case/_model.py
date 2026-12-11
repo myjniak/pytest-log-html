@@ -2,8 +2,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pytest_log_html._internal.logging.logs_tree import LogsNode
-from pytest_log_html._internal.results._test_case.outcome import Outcome
 from pytest_log_html.context import When
+
+from .outcome import Outcome
 
 
 @dataclass
