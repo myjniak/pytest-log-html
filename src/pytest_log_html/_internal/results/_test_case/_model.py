@@ -84,6 +84,26 @@ class TestCase:
         return list(self.fspath.parts)
 
     @property
+    def start(self) -> float:
+        if self.setup:
+            return self.setup.timing.start
+        if self.call:
+            return self.call.timing.start
+        if self.teardown:
+            return self.teardown.timing.start
+        return 0.0
+
+    @property
+    def end(self) -> float:
+        if self.setup:
+            return self.setup.timing.end
+        if self.call:
+            return self.call.timing.end
+        if self.teardown:
+            return self.teardown.timing.end
+        return 0.0
+
+    @property
     def duration(self) -> float:
         total = 0.0
         if self.setup:

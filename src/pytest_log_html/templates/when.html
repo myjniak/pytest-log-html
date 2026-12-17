@@ -1,13 +1,29 @@
 {% import "step.html" as step_template %}
-{% macro execution_section(name, execution) -%}
-    <details class="when" open>
-        <summary class="foldable {{ execution.outcome|lower }}">
-            <span class="icon">⚙️</span>
-            <span class="name">{{ name }}</span>
-            <span class="duration">{{ execution.timing.duration|format_duration }}</span>
-            <span class="outcome">{{ execution.outcome|capitalize }}</span>
-        </summary>
-        <div class="when-content">
+{% macro execution_section(execution) -%}
+    <div class="section when">
+        <div class="header-panel {{ execution.outcome|lower }}">
+            <button type="button" class="expand-toggle" aria-label="Show content" aria-expanded="false">
+                <span class="icon">⚙️</span>
+                <span class="name">{{ execution.when|capitalize }}</span>
+                <span class="duration">{{ execution.timing.duration|format_duration }}</span>
+            </button>
+            <button type="button" class="metadata-toggle" aria-label="Show metadata" aria-expanded="false">ℹ️</button>
+            <div class="metadata metadata-collapsed">
+                <span class="start">
+                    <span class="metadata-key">Start:</span>
+                    <span class="metadata-value">{{ execution.timing.start|format_datetime }}</span>
+                </span>
+                <span class="end">
+                    <span class="metadata-key">End:</span>
+                    <span class="metadata-value">{{ execution.timing.end|format_datetime }}</span>
+                </span>
+                <span class="outcome">
+                    <span class="metadata-key">Status:</span>
+                    <span class="metadata-value">{{ execution.outcome|capitalize }}</span>
+                </span>
+            </div>
+        </div>
+        <div class="content content-collapsed">
             {% if execution.logs %}
                 {% if execution.logs.stdout %}
                     <pre class="raw-stdout">{{ execution.logs.stdout }}</pre>
@@ -23,5 +39,5 @@
                 {% endif %}
             {% endif %}
         </div>
-    </details>
+    </div>
 {%- endmacro %}

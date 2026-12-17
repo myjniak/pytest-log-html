@@ -21,6 +21,14 @@ class TestSuite:
         return Outcome.PASSED
 
     @property
+    def start(self) -> float:
+        return min([test.start for test in self.tests] or [suite.start for suite in self.suites.values()])
+
+    @property
+    def end(self) -> float:
+        return max([test.end for test in self.tests] or [suite.end for suite in self.suites.values()])
+
+    @property
     def duration(self) -> float:
         suites_duration = sum([suite.duration for suite in self.suites.values()])
         tests_duration = sum([test.duration for test in self.tests])

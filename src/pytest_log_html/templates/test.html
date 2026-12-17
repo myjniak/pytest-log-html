@@ -1,22 +1,18 @@
 {% import "when.html" as when_template %}
+{% import "header_panel.html" as header_panel %}
 {% macro input(test) -%}
-    <details class="test">
-        <summary class="foldable {{ test.outcome|lower }}">
-            <span class="icon">🧪</span>
-            <span class="name">{{ test.name }}</span>
-            <span class="duration">{{ test.duration|format_duration }}</span>
-            <span class="outcome">{{ test.outcome|capitalize }}</span>
-        </summary>
-        <div class="test-content">
+    <div class="section test">
+        {{ header_panel.input(test, "🧪") }}
+        <div class="content content-collapsed">
             {% if test.setup is not none %}
-                {{ when_template.execution_section("Setup", test.setup) }}
+                {{ when_template.execution_section(test.setup) }}
             {% endif %}
             {% if test.call is not none %}
-                {{ when_template.execution_section("Test", test.call) }}
+                {{ when_template.execution_section(test.call) }}
             {% endif %}
             {% if test.teardown is not none %}
-                {{ when_template.execution_section("Teardown", test.teardown) }}
+                {{ when_template.execution_section(test.teardown) }}
             {% endif %}
         </div>
-    </details>
+    </div>
 {%- endmacro %}

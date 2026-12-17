@@ -1,0 +1,34 @@
+.content {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    margin-left: 2vw;
+}
+
+.log-entry,
+.raw-logs,
+.raw-stdout,
+.raw-stderr,
+.raw-longrepr {
+    margin: 0.2rem 0;
+    padding: 0.5rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #1e1e1e;
+    color: #e8e8e8;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+}
+
+.raw-longrepr {
+    border: 2px solid rgba(220, 32, 40, 0.4);
+}
+
+.raw-stdout {
+    border: 2px solid rgba(46, 125, 50, 0.2);
+}
+
+.raw-stderr {
+    border: 2px solid rgba(220, 32, 40, 0.2);
+}
