@@ -1,0 +1,35 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color-scheme: dark;
+    background: #121212;
+}
+
+.metadata {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0 0 9px 9px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.passed {
+    background: rgba(46, 125, 50, 0.2);
+}
+
+.failed {
+    background: rgba(220, 32, 40, 0.2);
+}
+
+.skipped {
+    background: rgba(255, 193, 7, 0.2);
+}
+
+.passed:has(> .expand-toggle:hover) {
+    background: rgba(46, 125, 50, 0.4);
+}
+
+.failed:has(> .expand-toggle:hover) {
+    background: rgba(220, 32, 40, 0.4);
+}
+
+.skipped:has(> .expand-toggle:hover) {
+    background: rgba(255, 193, 7, 0.4);
+}

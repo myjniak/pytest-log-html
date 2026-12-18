@@ -5,7 +5,10 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Test results</title>
-        <style>{% include "css/dark_mode.css" %}</style>
+        <style>{% include "css/colors.css" %}</style>
+        <style>{% include "css/main.css" %}</style>
+        <style>{% include "css/logs.css" %}</style>
+        <style>{% include "css/animation.css" %}</style>
     </head>
     <body>
         <header>
@@ -16,5 +19,6 @@
                 {{ suite_template.input(suite) }}
             {% endfor %}
         </main>
+        <script>{% include "js/main.js" %}</script>
     </body>
 </html>

@@ -1,10 +1,16 @@
 # pytest-log-html
-Yet another approach to pytest html report (inspired a bit by Robot Framework)
+Simple. Clean. No bells and whistles. Just an intuitive pytest html report.
+
+## Preview
+
+[Check me out](https://github.com/myjniak/pytest-log-html/tree/main/doc/log.html)
 
 
-## ToDo
+![img](doc/preview.png)
 
-1. Timestamps
+## ToDo list
+
+1. Timestamps in logs
 2. Support logging screenshots?
 3. Filter by log level
 4. Filter by test status

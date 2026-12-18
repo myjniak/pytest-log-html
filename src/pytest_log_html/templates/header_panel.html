@@ -1,0 +1,24 @@
+{% macro input(section, icon) -%}
+    <div class="header-panel {{ section.outcome|lower }}">
+        <button type="button" class="expand-toggle" aria-label="Show content" aria-expanded="false">
+            <span class="icon">{{ icon }}</span>
+            <span class="name">{{ section.name }}</span>
+            <span class="duration">{{ section.duration|format_duration }}</span>
+        </button>
+        <button type="button" class="metadata-toggle" aria-label="Show metadata" aria-expanded="false">ℹ️</button>
+        <div class="metadata metadata-collapsed">
+            <span class="start">
+                <span class="metadata-key">Start:</span>
+                <span class="metadata-value">{{ section.start|format_datetime }}</span>
+            </span>
+            <span class="end">
+                <span class="metadata-key">End:</span>
+                <span class="metadata-value">{{ section.end|format_datetime }}</span>
+            </span>
+            <span class="outcome">
+                <span class="metadata-key">Status:</span>
+                <span class="metadata-value">{{ section.outcome|capitalize }}</span>
+            </span>
+        </div>
+    </div>
+{%- endmacro %}
