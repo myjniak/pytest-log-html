@@ -12,7 +12,7 @@ document.querySelectorAll(".metadata-toggle").forEach(button => {
     });
 });
 
-document.querySelectorAll(".expand-toggle").forEach(button => {
+document.querySelectorAll(".content-toggle").forEach(button => {
     button.addEventListener("click", event => {
         event.preventDefault();
         event.stopPropagation();

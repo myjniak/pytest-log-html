@@ -5,13 +5,13 @@
         {{ header_panel.input(test, "🧪") }}
         <div class="content content-collapsed">
             {% if test.setup is not none %}
-                {{ when_template.execution_section(test.setup) }}
+                {{ when_template.execution_section(test.setup, "🔧") }}
             {% endif %}
             {% if test.call is not none %}
-                {{ when_template.execution_section(test.call) }}
+                {{ when_template.execution_section(test.call, "▶️") }}
             {% endif %}
             {% if test.teardown is not none %}
-                {{ when_template.execution_section(test.teardown) }}
+                {{ when_template.execution_section(test.teardown, "🧹") }}
             {% endif %}
         </div>
     </div>

@@ -22,14 +22,14 @@
     background: rgba(255, 193, 7, 0.2);
 }
 
-.passed:has(> .expand-toggle:hover) {
+.passed:has(> .content-toggle:hover) {
     background: rgba(46, 125, 50, 0.4);
 }
 
-.failed:has(> .expand-toggle:hover) {
+.failed:has(> .content-toggle:hover) {
     background: rgba(220, 32, 40, 0.4);
 }
 
-.skipped:has(> .expand-toggle:hover) {
+.skipped:has(> .content-toggle:hover) {
     background: rgba(255, 193, 7, 0.4);
 }

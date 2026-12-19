@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+- Fix README.md to work with PyPi
+- Animate toggling ℹ️ button
+- Change Setup / Call / Teardown icons
+
 ## 0.2.0
 - Store section metadata in report (Start, End, Status)
 - Metadata togglable with ℹ️ button
