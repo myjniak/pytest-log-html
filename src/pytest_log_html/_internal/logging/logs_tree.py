@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ...context import Timing
 from .record import FormattedLogRecord
 
 
@@ -9,6 +10,7 @@ from .record import FormattedLogRecord
 class LogsNode:
     id: int
     name: str
+    timing: Timing
     records: list[str | LogsNode] = field(default_factory=list)
 
 
@@ -33,7 +35,7 @@ def _group_logs_by_phase(logs: list[FormattedLogRecord]) -> dict[str, list[Forma
 
 class _LogsTree:
     def __init__(self) -> None:
-        self.root = LogsNode(id=-1, name="Logs")
+        self.root = LogsNode(id=-1, name="Logs", timing=Timing(0, 0))
         self.orphans: list[FormattedLogRecord] = []
 
     def _find_node(self, id_: int) -> LogsNode | None:
@@ -61,12 +63,12 @@ class _LogsTree:
             node.records.append(log_record.log)
             return True
         if step.parent_id is None:
-            new_node = LogsNode(id=step.id, name=step.name, records=[log_record.log])
+            new_node = LogsNode(id=step.id, name=step.name, timing=step.timing, records=[log_record.log])
             self.root.records.append(new_node)
             return True
         parent_node = self._find_node(step.parent_id)
         if parent_node:
-            new_node = LogsNode(id=step.id, name=step.name, records=[log_record.log])
+            new_node = LogsNode(id=step.id, name=step.name, timing=step.timing, records=[log_record.log])
             parent_node.records.append(new_node)
             return True
         return False

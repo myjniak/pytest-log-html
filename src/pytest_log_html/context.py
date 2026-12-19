@@ -6,9 +6,20 @@ When = Literal["setup", "call", "teardown"]
 
 
 @dataclass
+class Timing:
+    start: float
+    end: float
+
+    @property
+    def duration(self) -> float:
+        return self.end - self.start
+
+
+@dataclass
 class Step:
     id: int
     name: str
+    timing: Timing
     parent_id: int | None = None
 
 

@@ -51,7 +51,7 @@ def test_logging(setup_teardown):
 
 ## Preview
 
-![img](https://raw.githubusercontent.com/myjniak/pytest-log-html/refs/heads/main/doc/preview.png)
+![img](https://raw.githubusercontent.com/myjniak/pytest-log-html/refs/heads/main/doc/preview.gif)
 
 ## ToDo list
 

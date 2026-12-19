@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.2.1
+- Remove redundant "Logs" block
 - Fix README.md to work with PyPi
 - Animate toggling ℹ️ button
 - Change Setup / Call / Teardown icons

@@ -1,19 +1,40 @@
 {% macro log_step(step) -%}
     <div class="section step">
-        <div class="header-panel {{ step.outcome|lower }}">
-            <button type="button" class="content-toggle" aria-label="Show content" aria-expanded="false">
+        <div class="header-panel">
+            <button type="button"
+                    class="content-toggle"
+                    aria-label="Show content"
+                    aria-expanded="false">
                 <span class="icon">🔹</span>
                 <span class="name">{{ step.name }}</span>
+                <span class="duration">{{ step.timing.duration|format_duration }}</span>
             </button>
+            <button type="button"
+                    class="metadata-toggle"
+                    aria-label="Show metadata"
+                    aria-expanded="false">ℹ️</button>
+            <div class="metadata metadata-collapsed">
+                <span class="start">
+                    <span class="metadata-key">Start:</span>
+                    <span class="metadata-value">{{ step.timing.start|format_datetime }}</span>
+                </span>
+                <span class="end">
+                    <span class="metadata-key">End:</span>
+                    <span class="metadata-value">{{ step.timing.end|format_datetime }}</span>
+                </span>
+            </div>
         </div>
         <div class="content content-collapsed">
-            {% for child in step.records %}
-                {% if child is string %}
-                    <pre class="log-entry">{{ child }}</pre>
-                {% else %}
-                    {{ log_step(child) }}
-                {% endif %}
+            {% for record in step.records %}
+                {{ log_record(record) }}
             {% endfor %}
         </div>
     </div>
+{%- endmacro %}
+{% macro log_record(record) -%}
+    {% if record is string %}
+        <pre class="log-entry">{{ record }}</pre>
+    {% else %}
+        {{ log_step(record) }}
+    {% endif %}
 {%- endmacro %}
