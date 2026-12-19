@@ -1,9 +1,9 @@
 {% import "step.html" as step_template %}
-{% macro execution_section(execution) -%}
+{% macro execution_section(execution, icon) -%}
     <div class="section when">
         <div class="header-panel {{ execution.outcome|lower }}">
-            <button type="button" class="expand-toggle" aria-label="Show content" aria-expanded="false">
-                <span class="icon">⚙️</span>
+            <button type="button" class="content-toggle" aria-label="Show content" aria-expanded="false">
+                <span class="icon">{{ icon }}</span>
                 <span class="name">{{ execution.when|capitalize }}</span>
                 <span class="duration">{{ execution.timing.duration|format_duration }}</span>
             </button>
