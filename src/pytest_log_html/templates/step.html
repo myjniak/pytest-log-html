@@ -32,8 +32,8 @@
     </div>
 {%- endmacro %}
 {% macro log_record(record) -%}
-    {% if record is string %}
-        <pre class="log-entry">{{ record }}</pre>
+    {% if record.message is defined %}
+        <pre class="log-entry">{{ record.message }}</pre>
     {% else %}
         {{ log_step(record) }}
     {% endif %}

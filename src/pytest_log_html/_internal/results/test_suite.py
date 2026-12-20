@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
 from dataclasses import dataclass, field
 
 from ._test_case import TestCase

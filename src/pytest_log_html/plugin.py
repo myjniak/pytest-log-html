@@ -1,9 +1,11 @@
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
 from collections.abc import Iterator
 
 import pytest
 
 from ._internal.report import ReportPlugin
-from .context import CurrentTestPhase, current_test_phase
+from .context import RuntimeLogTree, current_test_phase
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -35,7 +37,7 @@ def pytest_unconfigure(config: pytest.Config) -> None:
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_setup(item: pytest.Item) -> Iterator[None]:
     """Register info about the current test case in the context variable."""
-    token = current_test_phase.set(CurrentTestPhase(nodeid=item.nodeid, when="setup"))
+    token = current_test_phase.set(RuntimeLogTree(nodeid=item.nodeid, when="setup"))
     try:
         yield
     finally:
@@ -45,7 +47,7 @@ def pytest_runtest_setup(item: pytest.Item) -> Iterator[None]:
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_call(item: pytest.Item) -> Iterator[None]:
     """Register info about the current test case in the context variable."""
-    token = current_test_phase.set(CurrentTestPhase(nodeid=item.nodeid, when="call"))
+    token = current_test_phase.set(RuntimeLogTree(nodeid=item.nodeid, when="call"))
     try:
         yield
     finally:
@@ -53,9 +55,9 @@ def pytest_runtest_call(item: pytest.Item) -> Iterator[None]:
 
 
 @pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_teardown(item: pytest.Item, nextitem: pytest.Item | None) -> Iterator[None]:
+def pytest_runtest_teardown(item: pytest.Item) -> Iterator[None]:
     """Register info about the current test case in the context variable."""
-    token = current_test_phase.set(CurrentTestPhase(nodeid=item.nodeid, when="teardown"))
+    token = current_test_phase.set(RuntimeLogTree(nodeid=item.nodeid, when="teardown"))
     try:
         yield
     finally:

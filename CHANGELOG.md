@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+- Tighten CICD checks (ruff, uv lock check)
+- FIX: crashing when parent steps do not have logs, but child steps do
+- Simplified test case status evaluation
+
 ## 0.2.1
 - Remove redundant "Logs" block
 - Fix README.md to work with PyPi

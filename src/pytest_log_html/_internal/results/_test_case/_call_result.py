@@ -1,8 +1,10 @@
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
 from pathlib import Path
 
 import pytest
 
-from pytest_log_html._internal.logging.logs_tree import LogsNode
+from pytest_log_html.context import RuntimeLogTree
 
 from ._model import (
     CallResult,
@@ -12,7 +14,7 @@ from ._model import (
 from .outcome import get_outcome
 
 
-def create_call_result(report: pytest.TestReport, logs_tree: LogsNode | None = None) -> CallResult:
+def create_call_result(report: pytest.TestReport, logs_tree: RuntimeLogTree | None = None) -> CallResult:
     stdout = "".join(content for _, content in report.get_sections(f"Captured stdout {report.when}"))
     stderr = "".join(content for _, content in report.get_sections(f"Captured stderr {report.when}"))
     caplog = "\n".join(content for _, content in report.get_sections(f"Captured log {report.when}"))

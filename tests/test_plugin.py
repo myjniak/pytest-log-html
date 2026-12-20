@@ -10,28 +10,28 @@ logger = logging.getLogger(__name__)
 
 @fixture
 def setup_teardown():
-    print("And this is a setup print")
+    print("setup print")
     yield
-    print("This is a teardown print")
+    print("teardown print")
     raise ValueError("Aaaaaaa!!!")
 
 
 @report.step
 def main_step():
-    logger.info("Log INFO from a step")
+    logger.info("2")
     nested_step()
-    logger.info("Log at the end of a step")
+    logger.info("5")
 
 
 @report.step
 def nested_step():
-    logger.info("I'll sleep a bit")
+    logger.info("3")
     sleep(0.5)
-    logger.debug("Yawn, woke up now")
+    logger.debug("4")
 
 
 def test_logging(setup_teardown):
-    print("I am a print")
-    logger.info("Log INFO from test")
+    print("print")
+    logger.info("1")
     main_step()
-    logger.info("End of test")
+    logger.info("6")
