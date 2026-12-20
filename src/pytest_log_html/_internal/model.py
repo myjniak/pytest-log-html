@@ -1,11 +1,20 @@
 # Copyright (c) 2026 Michał Szajkowski
 # SPDX-License-Identifier: MIT
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from enum import StrEnum
 from pathlib import Path
 
 from pytest_log_html.context import RuntimeLogTree, When
 
-from .outcome import Outcome
+
+class Outcome(StrEnum):
+    """Enum for test outcomes."""
+
+    PASSED = "passed"
+    FAILED = "failed"
+    SKIPPED = "skipped"
+    XFAILED = "xfailed"
+    XPASSED = "xpassed"
 
 
 @dataclass
@@ -123,3 +132,42 @@ class TestCase:
         if self.setup:
             return self.setup.name
         return ""
+
+
+@dataclass
+class TestSuite:
+    name: str
+    suites: dict[str, "TestSuite"] = field(default_factory=dict)
+    tests: list[TestCase] = field(default_factory=list)
+
+    def __len__(self) -> int:
+        return len(self.tests) + sum(len(suite) for suite in self.suites.values())
+
+    @property
+    def outcome(self) -> Outcome:
+        outcomes = [test.outcome for test in self.tests] + [suite.outcome for suite in self.suites.values()]
+        if Outcome.FAILED in outcomes:
+            return Outcome.FAILED
+        return Outcome.PASSED
+
+    @property
+    def start(self) -> float:
+        return min([test.start for test in self.tests] or [suite.start for suite in self.suites.values()])
+
+    @property
+    def end(self) -> float:
+        return max([test.end for test in self.tests] or [suite.end for suite in self.suites.values()])
+
+    @property
+    def duration(self) -> float:
+        suites_duration = sum([suite.duration for suite in self.suites.values()])
+        tests_duration = sum([test.duration for test in self.tests])
+        return suites_duration + tests_duration
+
+
+@dataclass
+class TestResults:
+    suites: dict[str, TestSuite] = field(default_factory=dict)
+
+    def __len__(self) -> int:
+        return sum(len(suite) for suite in self.suites.values())

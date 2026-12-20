@@ -1,9 +1,11 @@
 # Changelog
 
-## 0.2.2
+## 0.3.0
+- Refactored code to reduce file count
 - Tighten CICD checks (ruff, uv lock check)
 - FIX: crashing when parent steps do not have logs, but child steps do
 - Simplified test case status evaluation
+- Massive performance boost
 
 ## 0.2.1
 - Remove redundant "Logs" block
