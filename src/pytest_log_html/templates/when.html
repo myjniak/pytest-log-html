@@ -2,12 +2,18 @@
 {% macro execution_section(execution, icon) -%}
     <div class="section when">
         <div class="header-panel {{ execution.outcome|lower }}">
-            <button type="button" class="content-toggle" aria-label="Show content" aria-expanded="false">
+            <button type="button"
+                    class="content-toggle"
+                    aria-label="Show content"
+                    aria-expanded="false">
                 <span class="icon">{{ icon }}</span>
                 <span class="name">{{ execution.when|capitalize }}</span>
                 <span class="duration">{{ execution.timing.duration|format_duration }}</span>
             </button>
-            <button type="button" class="metadata-toggle" aria-label="Show metadata" aria-expanded="false">ℹ️</button>
+            <button type="button"
+                    class="metadata-toggle"
+                    aria-label="Show metadata"
+                    aria-expanded="false">ℹ️</button>
             <div class="metadata metadata-collapsed">
                 <span class="start">
                     <span class="metadata-key">Start:</span>
@@ -32,7 +38,9 @@
                     <pre class="raw-stderr">{{ execution.logs.stderr }}</pre>
                 {% endif %}
                 {% if execution.logs.tree %}
-                    {{ step_template.log_step(execution.logs.tree) }}
+                    {% for record in execution.logs.tree.records %}
+                        {{ step_template.log_record(record) }}
+                    {% endfor %}
                 {% endif %}
                 {% if execution.logs.longrepr %}
                     <pre class="raw-longrepr">{{ execution.logs.longrepr }}</pre>

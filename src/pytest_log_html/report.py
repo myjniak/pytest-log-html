@@ -1,10 +1,11 @@
 import copy
+import time
 from collections.abc import Callable, Coroutine, Iterator
 from contextlib import contextmanager
 from functools import wraps
 from typing import Any, ParamSpec, TypeVar
 
-from pytest_log_html.context import CurrentTestPhase, Step, current_test_phase
+from pytest_log_html.context import CurrentTestPhase, Step, Timing, current_test_phase
 from pytest_log_html.exceptions import ContextNotFoundError
 
 P = ParamSpec("P")
@@ -24,6 +25,8 @@ STEP_ID = _id_generator()
 
 @contextmanager
 def _capture(function: Callable[..., Any]) -> Iterator[None]:
+    start = time.time()
+    timing = Timing(start=start, end=start)
     previous_test_phase = current_test_phase.get()
     test_phase = copy.copy(previous_test_phase)
     if not isinstance(test_phase, CurrentTestPhase):
@@ -31,12 +34,13 @@ def _capture(function: Callable[..., Any]) -> Iterator[None]:
     name = function.__name__
     step_id = next(STEP_ID)
     if test_phase.step is None:
-        report_step = Step(id=step_id, name=name)
+        report_step = Step(id=step_id, name=name, timing=timing)
     else:
-        report_step = Step(id=step_id, name=name, parent_id=test_phase.step.id)
+        report_step = Step(id=step_id, name=name, parent_id=test_phase.step.id, timing=timing)
     test_phase.step = report_step
     current_test_phase.set(test_phase)
     yield
+    test_phase.step.timing.end = time.time()
     current_test_phase.set(previous_test_phase)
 
 
