@@ -10,8 +10,8 @@ from _pytest.logging import (
 from pytest_log_html.exceptions import ContextNotFoundError
 from pytest_log_html.template import fill_html_template
 
-from .logging.filter import StepCaptureFilter
-from .results import build_test_results, pytest_reports_to_test_results
+from ._filter import StepCaptureFilter
+from ._results import build_test_results, pytest_reports_to_test_results
 
 
 class ReportPlugin:
@@ -25,8 +25,7 @@ class ReportPlugin:
         self._reports.append(report)
 
     def pytest_sessionfinish(self) -> None:
-        logs = self._filter.logs
-        results = pytest_reports_to_test_results(self._reports, logs)
+        results = pytest_reports_to_test_results(self._reports, self._filter.logs)
         test_results = build_test_results(results)
         fill_html_template(test_results, self._report_path)
 

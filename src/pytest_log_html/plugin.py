@@ -4,7 +4,7 @@ from collections.abc import Iterator
 
 import pytest
 
-from ._internal.report import ReportPlugin
+from ._internal import ReportPlugin
 from .context import RuntimeLogTree, current_test_phase
 
 
