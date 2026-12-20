@@ -1,4 +1,6 @@
-from datetime import datetime, timedelta
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -17,13 +19,14 @@ def format_duration(seconds: float) -> str:
 
 
 def format_datetime(seconds: float) -> str:
-    date_time = datetime.fromtimestamp(seconds)
+    date_time = datetime.fromtimestamp(seconds, tz=UTC).astimezone()
     return date_time.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
 
 
 def fill_html_template(results: TestResults, path: Path) -> None:
     env = Environment(
-        loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=select_autoescape(["html"])
+        loader=FileSystemLoader(Path(__file__).parent / "templates"),
+        autoescape=select_autoescape(["html"]),
     )
     env.filters["format_duration"] = format_duration
     env.filters["format_datetime"] = format_datetime

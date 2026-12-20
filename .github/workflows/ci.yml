@@ -20,6 +20,8 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
       - name: Install dependencies
         run: uv sync --python ${{ matrix.python-version }}
+      - name: Lock check
+        run: uv lock --check
       - name: Djlint
         run: uv run djlint --lint ./src/pytest_log_html/templates/
       - name: Ruff Check

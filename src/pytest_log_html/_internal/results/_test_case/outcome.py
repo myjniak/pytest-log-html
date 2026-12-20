@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
 from enum import StrEnum
 
 import pytest

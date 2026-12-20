@@ -55,10 +55,9 @@ def test_logging(setup_teardown):
 
 ## ToDo list
 
-1. Timestamps in logs
-2. Support logging screenshots?
-3. Filter by log level
-4. Filter by test status
-5. Collapse/Unwind all
-6. Test doc
-7. Custom log levels
+1. Support logging screenshots?
+2. Filter by log level
+3. Filter by test status
+4. Collapse/Unwind all
+5. Test doc
+6. Custom log levels

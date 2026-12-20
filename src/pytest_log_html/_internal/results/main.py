@@ -1,8 +1,10 @@
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
 from dataclasses import dataclass, field
 
 import pytest
 
-from pytest_log_html._internal.logging.logs_tree import LogsNode
+from pytest_log_html.context import RuntimeLogTree
 
 from ._test_case import TestCase, create_call_result
 from .test_suite import TestSuite
@@ -29,7 +31,7 @@ def build_test_results(results: list[TestCase]) -> TestResults:
     return test_results
 
 
-def pytest_reports_to_test_results(reports: list[pytest.TestReport], logs: dict[str, LogsNode]) -> list[TestCase]:
+def pytest_reports_to_test_results(reports: list[pytest.TestReport], logs: dict[str, RuntimeLogTree]) -> list[TestCase]:
     results: dict[str, TestCase] = {}
     for report in reports:
         logs_node = logs.get(f"{report.nodeid}::{report.when}")

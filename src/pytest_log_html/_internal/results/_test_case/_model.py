@@ -1,8 +1,9 @@
+# Copyright (c) 2026 Michał Szajkowski
+# SPDX-License-Identifier: MIT
 from dataclasses import dataclass
 from pathlib import Path
 
-from pytest_log_html._internal.logging.logs_tree import LogsNode
-from pytest_log_html.context import When
+from pytest_log_html.context import RuntimeLogTree, When
 
 from .outcome import Outcome
 
@@ -13,7 +14,7 @@ class CallResultLogs:
     stdout: str
     stderr: str
     longrepr: str | None = None
-    tree: LogsNode | None = None
+    tree: RuntimeLogTree | None = None
 
     def __str__(self) -> str:
         logs = []
@@ -55,18 +56,17 @@ class TestCase:
 
     @property
     def outcome(self) -> Outcome:
-        if self.setup and self.setup.outcome == Outcome.FAILED:
-            return Outcome.FAILED
-        if self.call and self.call.outcome == Outcome.FAILED:
-            return Outcome.FAILED
-        if self.teardown and self.teardown.outcome == Outcome.FAILED:
-            return Outcome.FAILED
-        if self.call:
-            return self.call.outcome
-        if self.teardown:
-            return self.teardown.outcome
+        outcomes = []
         if self.setup:
-            return self.setup.outcome
+            outcomes.append(self.setup.outcome)
+        if self.call:
+            outcomes.append(self.call.outcome)
+        if self.teardown:
+            outcomes.append(self.teardown.outcome)
+        if Outcome.FAILED in outcomes:
+            return Outcome.FAILED
+        if Outcome.SKIPPED in outcomes:
+            return Outcome.SKIPPED
         return Outcome.PASSED
 
     @property
@@ -77,7 +77,7 @@ class TestCase:
             return self.call.fspath
         if self.teardown:
             return self.teardown.fspath
-        return Path("")
+        return Path()
 
     @property
     def suite_path(self) -> list[str]:
