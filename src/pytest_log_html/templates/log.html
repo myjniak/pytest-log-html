@@ -9,16 +9,19 @@
         <style>{% include "css/main.css" %}</style>
         <style>{% include "css/logs.css" %}</style>
         <style>{% include "css/animation.css" %}</style>
+        <style>{% include "css/aside.css" %}</style>
     </head>
     <body>
         <header>
             <h1>{{ results|length }} tests executed</h1>
         </header>
+        {% include "aside.html" %}
         <main class="test-report">
             {% for suite in results.suites.values() %}
                 {{ suite_template.input(suite) }}
             {% endfor %}
         </main>
         <script>{% include "js/main.js" %}</script>
+        <script>{% include "js/aside.js" %}</script>
     </body>
 </html>

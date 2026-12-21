@@ -1,0 +1,26 @@
+<aside class="toolbar">
+    <div class="slider-container">
+        <label for="log-level-slider-input">Log Level</label>
+
+        <div class="slider-control">
+            <input type="range"
+                   id="log-level-slider-input"
+                   min="0"
+                   max="50"
+                   step="1"
+                   value="30"
+                   list="log-level-ticks">
+
+            <output id="log-level-value" class="slider-value"></output>
+        </div>
+
+        <datalist id="log-level-ticks">
+            <option value="0" label="CRITICAL"></option>
+            <option value="10" label="ERROR"></option>
+            <option value="20" label="WARNING"></option>
+            <option value="30" label="INFO"></option>
+            <option value="40" label="DEBUG"></option>
+            <option value="50" label="ALL"></option>
+        </datalist>
+    </div>
+</aside>

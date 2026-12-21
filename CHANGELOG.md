@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0
+- Add Log Level slider to filter out logs based on level
+
 ## 0.3.0
 - Refactored code to reduce file count
 - Tighten CICD checks (ruff, uv lock check)
