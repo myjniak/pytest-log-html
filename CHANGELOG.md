@@ -2,6 +2,8 @@
 
 ## 0.4.0
 - Add Log Level slider to filter out logs based on level
+- Fix Start/End timestamps for Test Cases and Test Suites
+- Hide Test Case phase if it contains 0 logs
 
 ## 0.3.0
 - Refactored code to reduce file count
