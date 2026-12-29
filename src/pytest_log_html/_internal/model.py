@@ -35,6 +35,11 @@ class CallResultLogs:
             logs.append(self.longrepr)
         return "\n\n".join(logs)
 
+    @property
+    def is_not_empty(self) -> bool:
+        has_records = bool(self.tree and self.tree.records)
+        return bool(self.caplog) or bool(self.stdout) or bool(self.stderr) or bool(self.longrepr) or has_records
+
 
 @dataclass
 class CallResultTiming:
@@ -104,12 +109,12 @@ class TestCase:
 
     @property
     def end(self) -> float:
-        if self.setup:
-            return self.setup.timing.end
-        if self.call:
-            return self.call.timing.end
         if self.teardown:
             return self.teardown.timing.end
+        if self.call:
+            return self.call.timing.end
+        if self.setup:
+            return self.setup.timing.end
         return 0.0
 
     @property

@@ -4,13 +4,13 @@
     <div class="section test">
         {{ header_panel.input(test, "🧪") }}
         <div class="content content-collapsed">
-            {% if test.setup is not none %}
+            {% if test.setup is not none and test.setup.logs.is_not_empty %}
                 {{ when_template.execution_section(test.setup, "🔧") }}
             {% endif %}
-            {% if test.call is not none %}
+            {% if test.call is not none and test.call.logs.is_not_empty %}
                 {{ when_template.execution_section(test.call, "▶️") }}
             {% endif %}
-            {% if test.teardown is not none %}
+            {% if test.teardown is not none and test.teardown.logs.is_not_empty %}
                 {{ when_template.execution_section(test.teardown, "🧹") }}
             {% endif %}
         </div>
