@@ -33,7 +33,7 @@
 {%- endmacro %}
 {% macro log_record(record) -%}
     {% if record.message is defined %}
-        <pre class="log-entry">{{ record.message }}</pre>
+        <pre class="log-entry" data-level="{{ record.level }}">{{ record.message }}</pre>
     {% else %}
         {{ log_step(record) }}
     {% endif %}

@@ -1,0 +1,102 @@
+:root {
+    --slider-thumb-size: 25px;
+    --slider-active-color: #8ab4f8;
+    --slider-inactive-color: #888;
+}
+
+.toolbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1000;
+    padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background: #121212;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#log-level-ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    writing-mode: vertical-lr;
+    width: 100%;
+    margin-left: 5px;
+}
+
+#log-level-ticks option {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #aaa;
+    margin-right: 7px;
+}
+
+.slider-value {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    color: #121212;
+    font-size: 0.7rem;
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+}
+
+.slider-control {
+    position: relative;
+}
+
+.slider-control input[type="range"] {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    height: var(--slider-thumb-size);
+    background: transparent;
+}
+
+.slider-control input[type="range"]::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(
+        to right,
+        var(--slider-active-color) 0%,
+        var(--slider-active-color) var(--slider-progress),
+        var(--slider-inactive-color) var(--slider-progress),
+        var(--slider-inactive-color) 100%
+    );
+}
+
+.slider-control input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(
+        to right,
+        var(--slider-active-color) 0%,
+        var(--slider-active-color) var(--slider-progress),
+        var(--slider-inactive-color) var(--slider-progress),
+        var(--slider-inactive-color) 100%
+    );
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    margin-top: calc((8px - var(--slider-thumb-size)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--slider-active-color);
+}
+
+.slider-control input[type="range"]::-moz-range-thumb {
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    border: 0;
+    border-radius: 50%;
+    background: var(--slider-active-color);
+}
