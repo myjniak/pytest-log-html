@@ -51,12 +51,3 @@ def test_logging(setup_teardown):
 ## Preview
 
 ![img](https://raw.githubusercontent.com/myjniak/pytest-log-html/refs/heads/main/doc/preview.gif)
-
-## ToDo list
-
-1. Support logging screenshots?
-2. Filter by log level
-3. Filter by test status
-4. Collapse/Unwind all
-5. Test doc
-6. Custom log levels
