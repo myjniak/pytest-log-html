@@ -44,4 +44,5 @@ ci = [
 default-groups = ["ci"]
 
 [project.urls]
-Repository = "https://github.com/myjniak/pytest-log-html"
+"Repository" = "https://github.com/myjniak/pytest-log-html"
+"Release notes" = "https://github.com/myjniak/pytest-log-html/releases"
